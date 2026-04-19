@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: fitness-tracker-api
+    runtime: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+    disk:
+      name: fitness-data
+      mountPath: /data
+      sizeGB: 1
